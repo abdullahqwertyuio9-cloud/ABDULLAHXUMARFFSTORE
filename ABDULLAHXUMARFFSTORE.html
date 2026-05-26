@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABDULLAH X UMAR</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Premium Cyber Reset & Variables */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: #020204;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Ultimate Matrix Grid Background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: 
+        linear-gradient(rgba(0, 255, 204, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 204, 0.015) 1px, transparent 1px),
+        radial-gradient(circle at 50% -10%, rgba(255, 0, 85, 0.15), transparent 70%),
+        radial-gradient(circle at 0% 100%, rgba(0, 255, 204, 0.08), transparent 50%);
+      background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+      z-index: -1;
+    }
+
+    /* Smooth Preloader Component */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .spinner-box {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .spinner-outer {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border: 4px solid transparent;
+      border-top-color: #ff0055;
+      border-bottom-color: #ff0055;
+      border-radius: 50%;
+      animation: spinClockwise 1s linear infinite;
+    }
+
+    .spinner-inner {
+      position: absolute;
+      width: 70%;
+      height: 70%;
+      border: 3px solid transparent;
+      border-left-color: #00ffcc;
+      border-right-color: #00ffcc;
+      border-radius: 50%;
+      animation: spinCounterClockwise 0.8s linear infinite;
+    }
+
+    @keyframes spinClockwise { 100% { transform: rotate(360deg); } }
+    @keyframes spinCounterClockwise { 100% { transform: rotate(-360deg); } }
+
+    /* Header Architecture */
+    header {
+      position: relative;
+      text-align: center;
+      padding: 130px 20px 90px;
+      background: linear-gradient(to bottom, #000000, transparent);
+      border-bottom: 1px solid rgba(255, 0, 85, 0.2);
+    }
+
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      letter-spacing: 8px;
+      font-size: 64px;
+      color: #ffffff;
+      text-shadow: 0 0 30px rgba(255, 0, 85, 0.4);
+      margin-bottom: 15px;
+    }
+    
+    header h1 span { color: #00ffcc; text-shadow: 0 0 30px rgba(0, 255, 204, 0.5); }
+    header .tagline { font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: #8a99ad; margin-bottom: 35px; text-transform: uppercase; letter-spacing: 3px; }
+
+    /* Live Counter Dashboard Widget */
+    .counter-box {
+      max-width: 600px;
+      margin: -45px auto 40px;
+      background: rgba(10, 10, 15, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 255, 204, 0.3);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(0, 255, 204, 0.1);
+    }
+
+    .counter { font-family: 'Orbitron', sans-serif; font-size: 42px; font-weight: 900; color: #00ffcc; text-shadow: 0 0 15px rgba(0,255,204,0.3); }
+
+    /* Filter System Controls */
+    .filter-container {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 40px auto 10px;
+      flex-wrap: wrap;
+      max-width: 800px;
+    }
+
+    .filter-btn {
+      font-family: 'Orbitron', sans-serif;
+      background: rgba(20, 20, 25, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #8a99ad;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: rgba(0, 255, 204, 0.1);
+      border-color: #00ffcc;
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(0, 255, 204, 0.2);
+    }
+
+    /* Cyber Security Terminal Node */
+    .security-terminal {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 30px;
+      background: rgba(8, 8, 12, 0.85);
+      border: 1px solid rgba(255, 0, 85, 0.2);
+      border-radius: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .terminal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+    }
+
+    .status-pulse {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #00ff66;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: #00ff66;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #00ff66;
+      animation: alertPulse 1.2s infinite;
+    }
+
+    @keyframes alertPulse { 0% { opacity: 0.4; } 50% { opacity: 1; } 100% { opacity: 0.4; } }
+
+    .protocol-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .protocol-card {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.02);
+      padding: 20px;
+      border-radius: 14px;
+      display: flex;
+      gap: 15px;
+    }
+
+    .protocol-text h4 { font-family: 'Orbitron', sans-serif; color: #00ffcc; font-size: 16px; margin-bottom: 6px; }
+    .protocol-text p { color: #8a99ad; font-size: 14px; line-height: 1.5; }
+
+    /* Advanced Market Marquee Ticker */
+    .market-ticker {
+      background: rgba(5, 5, 5, 0.9);
+      border-top: 1px solid rgba(0, 255, 204, 0.2);
+      border-bottom: 1px solid rgba(0, 255, 204, 0.2);
+      padding: 14px 0;
+      margin: 30px 0 0;
+      overflow: hidden;
+    }
+
+    .ticker-wrap { display: inline-block; white-space: nowrap; animation: runMarquee 30s linear infinite; }
+    .ticker-wrap span { font-family: 'Orbitron', sans-serif; font-size: 12px; color: #ffffff; letter-spacing: 2px; margin-right: 50px; }
+    .ticker-wrap span i { color: #ff0055; font-style: normal; }
+
+    @keyframes runMarquee { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-50%, 0, 0); } }
+
+    /* Services & Cards Layout */
+    .services { padding: 40px 20px 60px; text-align: center; max-width: 1200px; margin: auto; }
+    .section-title { font-family: 'Orbitron', sans-serif; font-size: 40px; margin-bottom: 45px; letter-spacing: 2px; }
+    .section-title span { color: #ff0055; text-shadow: 0 0 15px rgba(255, 0, 85, 0.4); }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+    
+    .card {
+      background: rgba(12, 12, 18, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 35px 25px;
+      text-align: left;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card:hover {
+      border-color: #00ffcc;
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 255, 204, 0.1);
+    }
+
+    .card.hidden { display: none; }
+    .card h3 { font-family: 'Orbitron', sans-serif; font-size: 22px; color: #ffffff; margin-bottom: 12px; }
+    .card p { color: #8a99ad; font-size: 15px; line-height: 1.6; margin-bottom: 25px; }
+
+    .card-btn {
+      display: inline-flex;
+      padding: 11px 24px;
+      background: rgba(0, 255, 204, 0.04);
+      border: 1px solid #00ffcc;
+      color: #00ffcc;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    .card-btn:hover { background: #00ffcc; color: #000; box-shadow: 0 0 20px rgba(0, 255, 204, 0.4); }
+
+    /* Ultra-Clean Order Pipeline Section */
+    .order-section {
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 45px 35px;
+      background: rgba(10, 10, 15, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 28px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+    }
+
+    .form-group { margin-bottom: 25px; text-align: left; }
+    .form-group label { display: block; font-family: 'Orbitron', sans-serif; font-size: 13px; color: #8a99ad; margin-bottom: 10px; letter-spacing: 1px; }
+    
+    .form-group input, .form-group select {
+      width: 100%; padding: 15px; background: #07070a; border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px; color: #fff; font-family: 'Rajdhani', sans-serif; font-size: 16px; transition: 0.3s;
+    }
+    
+    .form-group input:focus, .form-group select:focus { border-color: #ff0055; outline: none; box-shadow: 0 0 15px rgba(255,0,85,0.15); }
+
+    /* Interactive Review Section Architecture */
+    .review-system { max-width: 950px; margin: 80px auto; padding: 20px; text-align: center; }
+    .stars-input { display: flex; justify-content: center; gap: 8px; margin: 15px 0; font-size: 34px; cursor: pointer; color: #22222a; }
+    .stars-input span:hover, .stars-input span.active { color: #ffd700; text-shadow: 0 0 15px rgba(255,215,0,0.6); }
+
+    /* Call To Actions System Layout */
+    .btn-container { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+    .btn {
+      font-family: 'Orbitron', sans-serif; font-weight: 700; display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 36px; color: #000; text-decoration: none; border-radius: 14px; font-size: 14px; transition: 0.3s;
+      letter-spacing: 1px;
+    }
+    .btn-whatsapp { background: linear-gradient(45deg, #00ff66, #00ffcc); box-shadow: 0 0 25px rgba(0, 255, 102, 0.2); }
+    .btn-community { background: linear-gradient(45deg, #ff0055, #ff5500); color: #fff; box-shadow: 0 0 25px rgba(255, 0, 85, 0.2); }
+    .btn:hover { transform: translateY(-3px); }
+
+    /* Analytics Counter Nodes Panels */
+    .admin-panel { max-width: 1100px; margin: 70px auto; padding: 40px; background: rgba(5, 5, 8, 0.5); border: 1px solid rgba(255,255,255,0.02); border-radius: 28px; }
+    .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; margin-top: 30px; }
+    .stat-card { background: rgba(10, 10, 14, 0.8); padding: 30px; border-radius: 18px; text-align: center; border-bottom: 2px solid #ff0055; }
+    .stat-card h4 { font-family: 'Orbitron', sans-serif; color: #6d7c90; font-size: 13px; margin-bottom: 10px; }
+    .stat-card p { font-family: 'Orbitron', sans-serif; font-size: 36px; color: #00ffcc; font-weight: 900; }
+
+    /* Notification Alerts Layout Engine */
+    #sales-popup {
+      position: fixed; bottom: 30px; left: 30px; background: rgba(10, 10, 15, 0.95); border: 1px solid #00ffcc;
+      padding: 16px 24px; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      display: flex; align-items: center; gap: 14px; z-index: 1000; transform: translateY(180%); transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    #sales-popup.show { transform: translateY(0); }
+
+    .final-contact { padding: 80px 20px; background: #040406; text-align: center; border-top: 1px solid rgba(0, 255, 204, 0.2); }
+    footer { text-align: center; padding: 35px; background: #010102; color: #4b5563; font-size: 14px; font-family: 'Space Grotesk', sans-serif; }
+    @media(max-width: 768px) { header h1 { font-size: 38px; letter-spacing: 4px; } .btn { width: 100%; justify-content: center; } }
+  </style>
+
+<meta name="description" content="ABDULLAH X UMAR - Premium Gaming Hub">
+<meta name="theme-color" content="#00ffcc">
+
+<style>
+header h1{animation:glow 3s ease-in-out infinite alternate;}
+@keyframes glow{
+from{filter:drop-shadow(0 0 10px rgba(0,255,204,.3));}
+to{filter:drop-shadow(0 0 25px rgba(255,0,85,.6));}
+}
+.card,.protocol-card,.stat-card{
+backdrop-filter:blur(14px);
+}
+.scroll-top{
+position:fixed;right:20px;bottom:20px;padding:12px 16px;
+border-radius:50%;background:#00ffcc;color:#000;
+font-weight:bold;cursor:pointer;z-index:999;
+}
+</style>
+
+<style>
+body{
+background:
+radial-gradient(circle at top right, rgba(255,0,85,.18), transparent 35%),
+radial-gradient(circle at bottom left, rgba(0,255,204,.15), transparent 35%),
+#020204 !important;
+}
+
+body::after{
+content:'';
+position:fixed;
+inset:0;
+background:url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+opacity:.08;
+pointer-events:none;
+z-index:-1;
+}
+
+h1,h2,h3,h4,.counter,.btn,.filter-btn{
+letter-spacing:2px !important;
+}
+
+.card,.protocol-card,.counter-box,.order-section,.admin-panel{
+box-shadow:0 15px 40px rgba(0,255,204,.08), 0 10px 30px rgba(255,0,85,.08);
+}
+
+.card:hover{
+transform:translateY(-8px) scale(1.02);
+}
+
+.tagline{
+font-size:20px !important;
+font-weight:700 !important;
+}
+
+.section-title{
+font-size:48px !important;
+text-transform:uppercase;
+}
+</style>
+
+
+<style>
+/* Ultimate Background */
+body{
+background:
+radial-gradient(circle at 20% 20%, rgba(0,255,204,.15), transparent 25%),
+radial-gradient(circle at 80% 30%, rgba(255,0,85,.15), transparent 25%),
+radial-gradient(circle at 50% 80%, rgba(0,140,255,.12), transparent 30%),
+#030308 !important;
+}
+#particles{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.particle{
+position:absolute;border-radius:50%;
+background:rgba(0,255,204,.7);
+animation:float 18s linear infinite;
+}
+@keyframes float{
+from{transform:translateY(100vh) scale(.4)}
+to{transform:translateY(-120px) scale(1)}
+}
+header h1{
+text-shadow:0 0 15px #00ffcc,0 0 35px #00ffcc,0 0 60px #ff0055;
+transform-style:preserve-3d;
+}
+.logo-area{
+width:140px;height:140px;border-radius:50%;
+margin:0 auto 25px;
+border:3px solid #00ffcc;
+display:flex;align-items:center;justify-content:center;
+font-family:Orbitron;font-size:28px;font-weight:900;
+box-shadow:0 0 35px rgba(0,255,204,.6);
+}
+.hero-banner{
+max-width:1000px;margin:20px auto;
+padding:25px;border-radius:20px;
+background:linear-gradient(135deg,rgba(0,255,204,.08),rgba(255,0,85,.08));
+border:1px solid rgba(255,255,255,.08);
+}
+.esports-dashboard{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;max-width:1100px;margin:40px auto;
+}
+.dash-card{
+padding:25px;border-radius:18px;
+background:rgba(255,255,255,.04);
+backdrop-filter:blur(12px);
+text-align:center;
+}
+.live-num{font-size:34px;font-family:Orbitron;color:#00ffcc}
+</style>
+
+<style>
+.video-bg{
+position:fixed;inset:0;z-index:-3;overflow:hidden;
+}
+.video-bg video{
+width:100%;height:100%;object-fit:cover;
+filter:brightness(.22) saturate(1.2);
+}
+.neon-cursor{
+position:fixed;width:24px;height:24px;border-radius:50%;
+background:rgba(0,255,204,.4);pointer-events:none;
+transform:translate(-50%,-50%);z-index:99999;
+box-shadow:0 0 30px #00ffcc,0 0 60px #00ffcc;
+}
+.card{transform-style:preserve-3d;transition:.25s;}
+.achievement-grid,.tournament-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;max-width:1100px;margin:40px auto;
+}
+.achievement,.tournament{
+padding:25px;border-radius:18px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(15px);
+text-align:center;
+}
+.pro-footer{
+padding:60px 20px;text-align:center;
+background:linear-gradient(180deg,#05050a,#000);
+border-top:1px solid rgba(0,255,204,.25);
+}
+</style>
+
+<style>
+:root{
+ --neon:#00ffcc;
+ --pink:#ff0055;
+}
+#particleCanvas{
+position:fixed;inset:0;z-index:-2;
+}
+.neon-border{
+position:relative;
+overflow:hidden;
+}
+.neon-border::before{
+content:'';
+position:absolute;
+inset:-2px;
+background:linear-gradient(90deg,var(--neon),var(--pink),var(--neon));
+background-size:300% 300%;
+animation:borderMove 4s linear infinite;
+z-index:-1;
+}
+@keyframes borderMove{
+0%{background-position:0% 50%}
+100%{background-position:300% 50%}
+}
+.glass-dashboard{
+max-width:1200px;
+margin:40px auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+.glass-box{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+padding:25px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,.1);
+}
+.premium-loader{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:99999;
+}
+.loader-ring{
+width:100px;height:100px;
+border:4px solid rgba(255,255,255,.1);
+border-top:4px solid #00ffcc;
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+@keyframes spin{100%{transform:rotate(360deg)}}
+</style>
+</head>
+
+
+<body>
+<canvas id="particleCanvas"></canvas>
+<div class="premium-loader" id="premiumLoader">
+<div class="loader-ring"></div>
+<h2 style="margin-top:20px;font-family:Orbitron;color:#00ffcc">ABDULLAH X UMAR</h2>
+</div>
+
+<div class="video-bg">
+<video autoplay muted loop playsinline>
+<source src="https://cdn.coverr.co/videos/coverr-gaming-1564845127248?download=1080p" type="video/mp4">
+</video>
+</div>
+<div class="neon-cursor" id="cursorGlow"></div>
+
+
+  <div id="loader">
+    <div class="spinner-box">
+      <div class="spinner-outer"></div>
+      <div class="spinner-inner"></div>
+    </div>
+    <h2 style="font-family:'Orbitron';color:#00ffcc;margin-top:25px;letter-spacing:4px;font-size:12px;">ESTABLISHING ENCRYPTED SECURE CORE...</h2>
+  </div>
+
+  <div id="sales-popup">
+    <span style="font-size:24px;">⚡</span>
+    <div>
+      <p id="popup-text" style="font-size:14px; font-weight:600; color:#fff; font-family:'Space Grotesk';"></p>
+      <p style="font-size:11px; color:#00ffcc; margin-top:2px;">Hand-to-Hand Secure Deal Verified</p>
+    </div>
+  </div>
+
+  <div id="particles"></div><header>
+    <div><div class="logo-area">AXU</div><div class="hero-banner"><h1>ABDULLAH <span>X</span> UMAR</h1>
+      <p class="tagline">💎 Pakistan's Premium Esports & Software Support Terminal 💎</p>
+      
+      <div class="btn-container">
+        <a class="btn btn-whatsapp" href="https://wa.me/923218458140" target="_blank">💬 ENTER WHATSAPP GATEWAY</a>
+        <a class="btn btn-community" href="https://chat.whatsapp.com/FxuPvACdC2q95NfQ9kxnCA" target="_blank">🚀 JOIN OFFICIAL COMMUNITY</a>
+      </div>
+    </div>
+    <div class="esports-dashboard">
+      <div class="dash-card"><div class="live-num" id="stat1">25000</div><p>FREE FIRE COMMUNITY</p></div>
+      <div class="dash-card"><div class="live-num" id="stat2">450</div><p>ORDERS TODAY</p></div>
+      <div class="dash-card"><div class="live-num" id="stat3">100</div><p>SUCCESS RATE %</p></div>
+    </div>
+  </header>
+
+  <div class="counter-box">
+    <h2 style="font-family:'Orbitron';font-size:12px;color:#ff0055;letter-spacing:3px;margin-bottom:8px;">⚡ REALTIME ACTIVE CLIENT CONCURRENCY ⚡</h2>
+    <div class="counter" id="liveCounter">1,542</div>
+    <p style="font-size: 13px; color: #6d7c90; margin-top: 5px; font-family: 'Space Grotesk';">Active gaming sessions synchronized across Pakistan (Updates every 1 min)</p>
+  </div>
+
+  <section class="security-terminal">
+    <div class="terminal-header">
+      <div class="status-pulse">
+        <span class="pulse-dot"></span> CENTRAL NODE INTERFACE v5.0
+      </div>
+      <div style="font-family:'Orbitron'; font-size:12px; color:#6d7c90;">SECURE ENCRYPTION: ACTIVE</div>
+    </div>
+
+    <div class="protocol-grid">
+      <div class="protocol-card">
+        <div style="font-size:26px;">🛡️</div>
+        <div class="protocol-text">
+          <h4>Guaranteed Anti-Scam Shield</h4>
+          <p>Hamare terminal par hone wali har premium deal 100% human-verified aur transparency log ke sath binna kisi external risk ke directly complete hoti hai.</p>
+        </div>
+      </div>
+      <div class="protocol-card">
+        <div style="font-size:26px;">⚡</div>
+        <div class="protocol-text">
+          <h4>Ultra-Fast Response Matrix</h4>
+          <p>Automated endpoint links customer database ke direct message requests ko processing unit tak sirf 3-5 seconds ke andar secure redirect karte hain.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="market-ticker">
+      <div class="ticker-wrap" id="ticker-target">
+        <span>⚙️ PROTOCOL: <i>ONLINE</i></span>
+        <span>🔥 ACCOUNT MARKET: <i>DEALS OPEN</i></span>
+        <span>🎬 PRO APPLICATIONS: <i>FULLY STABLE</i></span>
+        <span>🌐 PREMIUM PROXY: <i>0% LAG RUNNING</i></span>
+        <span>▶️ ALGORITHM MODULE: <i>100% BYPASS READY</i></span>
+        <span>⚙️ PROTOCOL: <i>ONLINE</i></span>
+        <span>🔥 ACCOUNT MARKET: <i>DEALS OPEN</i></span>
+        <span>🎬 PRO APPLICATIONS: <i>FULLY STABLE</i></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="filter-container">
+    <button class="filter-btn active" onclick="filterServices('all')">ALL ASSETS</button>
+    <button class="filter-btn" onclick="filterServices('gaming')">FREE FIRE SERVICES</button>
+    <button class="filter-btn" onclick="filterServices('apps')">PRO EDITING APPS</button>
+    <button class="filter-btn" onclick="filterServices('growth')">MARKET GROWTH</button>
+  </div>
+
+  <section class="services" id="catalog-section">
+    <h2 class="section-title">PREMIUM SYSTEM <span>CATALOG</span></h2>
+    
+    <div class="cards" id="services-cards-grid">
+      <div class="card" data-category="gaming">
+        <h3>🔥 FF ID Buy & Sell</h3>
+        <p>Rare, OG, Elite Pass, aur Evo Gun accounts mukammal security verification checks ke sath high priority par available hain.</p>
+        <a href="https://wa.me/923218458140?text=Hi%20Abdullah,%20I%20am%20interested%20in%20Free%20Fire%20ID%20Buy%20%26%20Sell%20deal." target="_blank" class="card-btn">Initialize Deal</a>
+      </div>
+      <div class="card" data-category="apps">
+        <h3>🎬 CapCut Pro</h3>
+        <p>Unlock premium assets, pro dynamic effects, transitions aur cinematic video layers bina kisi standard watermark issue ke.</p>
+        <a href="https://wa.me/923218458140?text=Hi%20Abdullah,%20I%20want%20to%20get%20CapCut%20Pro%20unlocked." target="_blank" class="card-btn">Initialize Deal</a>
+      </div>
+      <div class="card" data-category="apps">
+        <h3>🎥 Kinemaster Pro</h3>
+        <p>Professional rendering mobile platform software application, fully unlocked filters aur export pipeline parameters.</p>
+        <a href="https://wa.me/923218458140?text=Hi%20Abdullah,%20I%20need%20Kinemaster%20Pro%20unlocked%20version." target="_blank" class="card-btn">Initialize Deal</a>
+      </div>
+      <div class="card" data-category="apps">
+        <h3>🎨 PicsArt Pro</h3>
+        <p>Gaming editing configurations, custom gaming logos aur creative high-end vector structures tools preset features pack.</p>
+        <a href="https://wa.me/923218458140?text=Hi%20Abdullah,%20I%20need%20PicsArt%20Pro%20assets." target="_blank" class="card-btn">Initialize Deal</a>
+      </div>
+      <div class="card" data-category="gaming">
+        <h3>🌐 Free Fire Proxy</h3>
+        <p>Lag-free stable gaming packets redirection, secure ping optimizations aur seamless gaming zone configurations.</p>
+        <a href="https://wa.me/923218458140?text=Hi%20Abdullah,%20I%20want%20to%20setup%20Free%20Fire%20Proxy." target="_blank" class="card-btn">Initialize Deal</a>
+      </div>
+      <div class="card" data-category="gaming">
+        <h3>📱 Clone Apps</h3>
+        <p>Bina kisi security execution ban risk ya general identification hardware logs ke smoothly operating multi account setups.</p>
+        <a href="https://wa.me/923218458140?text=Hi%20Abdullah,%20I%20need%20the%20Clone%20Apps%20setup." target="_blank" class="card-btn">Initialize Deal</a>
+      </div>
+      <div class="card" data-category="gaming">
+        <h3>🆔 Free Fire ID Info</h3>
+        <p>Complete status structural history logs, structural extraction parameters checks aur automated identity checks information.</p>
+        <a href="https://wa.me/923218458140?text=Hi%20Abdullah,%20I%20need%20Free%20Fire%20ID%20verification%20info." target="_blank" class="card-btn">Initialize Deal</a>
+      </div>
+      <div class="card" data-category="growth">
+        <h3>▶️ YT Growth Course</h3>
+        <p>Algorithm behavioral metrics optimization, viral tagging frameworks aur standard gaming audience target mechanics.</p>
+        <a href="https://wa.me/923218458140?text=Hi%20Abdullah,%20I%20want%20to%20join%20the%20YouTube%20Growth%20Course." target="_blank" class="card-btn">Initialize Deal</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="order-section">
+    <h2 style="font-family:'Orbitron';font-size:28px;text-align:center;margin-bottom:30px;color:#fff;letter-spacing:1px;">🧾 SECURE <span>ORDER INTERFACE</span></h2>
+    <form id="whatsapp-order-form">
+      <div class="form-group">
+        <label>Your Identity Nickname</label>
+        <input type="text" id="cust-name" placeholder="Apna pura naam ya handle likhein" required />
+      </div>
+      <div class="form-group">
+        <label>Select Required Service Engine</label>
+        <select id="cust-service" required>
+          <option value="">-- Click to Select System Option --</option>
+          <option value="Free Fire ID Buy & Sell">FF ID Buy & Sell</option>
+          <option value="CapCut Pro">CapCut Pro</option>
+          <option value="Kinemaster Pro">Kinemaster Pro</option>
+          <option value="PicsArt Pro">PicsArt Pro</option>
+          <option value="Free Fire Proxy">Free Fire Proxy</option>
+          <option value="Clone Apps">Clone Apps</option>
+          <option value="Free Fire ID Info">Free Fire ID Info</option>
+          <option value="YouTube Growth Course">YT Growth Course</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Additional Structural Parameters / Account UID (Optional)</label>
+        <input type="text" id="cust-notes" placeholder="Koi makhsoos target specifications ya details yahan type karein" />
+      </div>
+
+      <button type="submit" style="width:100%;font-family:'Orbitron';font-weight:900;padding:16px;background:linear-gradient(45deg,#ff0055,#ff5500);border:none;border-radius:12px;color:#fff;cursor:pointer;font-size:15px;letter-spacing:1px;box-shadow:0 0 20px rgba(255,0,85,0.3);transition:0.3s;">
+        🚀 EXECUTE ORDER ROUTE VIA WHATSAPP
+      </button>
+    </form>
+  </section>
+
+  <section class="review-system">
+    <h2 style="font-family:'Orbitron';font-size:30px;margin-bottom:12px;letter-spacing:1px;">⭐ USER <span>FEEDBACK NETWORK</span></h2>
+    <p style="color:#8a99ad;margin-bottom:30px;font-family:'Space Grotesk';">Realtime community trusted submission node</p>
+    
+    <div style="background:rgba(12, 12, 18, 0.6);padding:30px;border-radius:20px;border:1px solid rgba(255,255,255,0.03);max-width:580px;margin:0 auto 45px;">
+      <div class="stars-input" id="star-picker">
+        <span data-star="1">★</span><span data-star="2">★</span><span data-star="3">★</span><span data-star="4">★</span><span data-star="5">★</span>
+      </div>
+      <input type="text" id="rev-name" placeholder="Enter Your Handles..." style="width:100%;padding:12px;background:#07070a;border:1px solid rgba(255,255,255,0.05);border-radius:10px;color:#fff;margin-bottom:15px;font-family:'Rajdhani';" />
+      <input type="text" id="rev-text" placeholder="Share your experience statement parameters..." style="width:100%;padding:12px;background:#07070a;border:1px solid rgba(255,255,255,0.05);border-radius:10px;color:#fff;margin-bottom:15px;font-family:'Rajdhani';" />
+      <button onclick="submitReview()" style="padding:12px 35px;background:#00ffcc;color:#000;border:none;border-radius:10px;font-family:'Orbitron';font-weight:900;cursor:pointer;font-size:13px;letter-spacing:1px;box-shadow:0 0 15px rgba(0,255,204,0.2);">PUBLISH NODE ENTRY</button>
+    </div>
+
+    <div id="reviews-display-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;max-width:1100px;margin:0 auto;">
+      <div style="background:rgba(15,15,22,0.6);border-left:4px solid #ff0055;padding:25px;border-radius:0 16px 16px 0;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+        <h4 style="font-family:'Orbitron'; font-size:16px;">Ali Gamer</h4>
+        <div style="color:#ffd700;font-size:12px;margin:4px 0 10px;">★★★★★</div>
+        <p style="color:#8a99ad;font-style:italic;font-size:14px;line-height:1.6;">“Bhai sach me maza agaya. ID li thi instant hand-to-hand deal hui aur deal bilkul trusted thi.”</p>
+      </div>
+      <div style="background:rgba(15,15,22,0.6);border-left:4px solid #00ffcc;padding:25px;border-radius:0 16px 16px 0;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+        <h4 style="font-family:'Orbitron'; font-size:16px;">Umar FF</h4>
+        <div style="color:#ffd700;font-size:12px;margin:4px 0 10px;">★★★★★</div>
+        <p style="color:#8a99ad;font-style:italic;font-size:14px;line-height:1.6;">“Best experience ever! CapCut Pro bohot smooth chal rha hai aur response time bohot fast hai.”</p>
+      </div>
+      <div style="background:rgba(15,15,22,0.6);border-left:4px solid #ff0055;padding:25px;border-radius:0 16px 16px 0;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+        <h4 style="font-family:'Orbitron'; font-size:16px;">Khan Plays</h4>
+        <div style="color:#ffd700;font-size:12px;margin:4px 0 10px;">★★★★★</div>
+        <p style="color:#8a99ad;font-style:italic;font-size:14px;line-height:1.6;">“Services top class hain, CapCut Pro aur FF ID dono deal clean aur safe tarah se mili.”</p>
+      </div>
+      <div style="background:rgba(15,15,22,0.6);border-left:4px solid #00ffcc;padding:25px;border-radius:0 16px 16px 0;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+        <h4 style="font-family:'Orbitron'; font-size:16px;">Zain_Esports</h4>
+        <div style="color:#ffd700;font-size:12px;margin:4px 0 10px;">★★★★★</div>
+        <p style="color:#8a99ad;font-style:italic;font-size:14px;line-height:1.6;">“Free Fire proxy setup karwaya tha, ping ab bilkul stable rehti hai aur gameplay smooth ho gaya hai. Elite support!”</p>
+      </div>
+      <div style="background:rgba(15,15,22,0.6);border-left:4px solid #ff0055;padding:25px;border-radius:0 16px 16px 0;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+        <h4 style="font-family:'Orbitron'; font-size:16px;">Shani_FF</h4>
+        <div style="color:#ffd700;font-size:12px;margin:4px 0 10px;">★★★★★</div>
+        <p style="color:#8a99ad;font-style:italic;font-size:14px;line-height:1.6;">“PicsArt aur KineMaster dono ke premium versions order kiye thay, instant download link mila aur fully working hain.”</p>
+      </div>
+      <div style="background:rgba(15,15,22,0.6);border-left:4px solid #00ffcc;padding:25px;border-radius:0 16px 16px 0;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+        <h4 style="font-family:'Orbitron'; font-size:16px;">Hamza_vlogs</h4>
+        <div style="color:#ffd700;font-size:12px;margin:4px 0 10px;">★★★★★</div>
+        <p style="color:#8a99ad;font-style:italic;font-size:14px;line-height:1.6;">“YT Growth Course join kiya, algorithm ke hidden algorithms aur tags frameworks ki bohot sahi samajh aayi hai. Worth it!”</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-panel">
+    <h2 style="font-family:'Orbitron';font-size:24px;color:#ff0055;text-align:center;letter-spacing:2px;">📊 METRICS SYSTEM ANALYTICS 📊</h2>
+    <div class="admin-stats">
+      <div class="stat-card">
+        <h4>TOTAL ARCHIVED DEALS</h4>
+        <p id="stat-orders-count">1,482</p>
+      </div>
+      <div class="stat-card">
+        <h4>COMMUNITY STATUS</h4>
+        <p style="color:#00ff66;">VERIFIED</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-contact">
+    <h2 style="font-family:'Orbitron';font-size:36px;color:#ffffff;margin-bottom:15px;letter-spacing:1px;">📥 DIRECT <span>COMMUNICATION PORT</span></h2>
+    <p style="color:#8a99ad;font-size:18px;max-width:650px;margin:0 auto 40px;line-height:1.7;font-family:'Space Grotesk';">
+      Click on the validated system links to route your order request securely.
+    </p>
+
+    <div class="btn-container">
+      <a class="btn btn-whatsapp" href="https://wa.me/923218458140" target="_blank">
+        💬 CONNECT VIA WHATSAPP (03218458140)
+      </a>
+      <a class="btn btn-community" href="https://chat.whatsapp.com/FxuPvACdC2q95NfQ9kxnCA" target="_blank">
+        🔥 JOIN SECURE COMMUNITY GROUP
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Abdullah X Umar | Architecture Powered by Cyber Elite Systems
+  </footer>
+<section class="glass-dashboard">
+<div class="glass-box neon-border">
+<h3>🎮 FREE FIRE ELITE HUB</h3>
+<p>Premium community showcase area.</p>
+</div>
+<div class="glass-box neon-border">
+<h3>🏆 TOURNAMENT CENTER</h3>
+<p>Upcoming events & esports activities.</p>
+</div>
+<div class="glass-box neon-border">
+<h3>⚡ FIREBASE READY</h3>
+<p>Structure placeholder for realtime reviews/orders.</p>
+</div>
+<div class="glass-box neon-border">
+<h3>👑 AXU BRAND</h3>
+<p>Custom gaming logo area ready for your logo image.</p>
+</div>
+</section>
+
+<section class="achievement-grid">
+<div class="achievement"><h3>🏆 VERIFIED DEALS</h3><h2 id="ach1">1482</h2></div>
+<div class="achievement"><h3>🔥 FF COMMUNITY</h3><h2 id="ach2">25000</h2></div>
+<div class="achievement"><h3>⭐ SUCCESS RATE</h3><h2>100%</h2></div>
+</section>
+
+<section class="tournament-grid">
+<div class="tournament">
+<h3>🎮 ESPORTS TOURNAMENTS</h3>
+<p>Free Fire custom rooms, clan battles, giveaways and community events.</p>
+</div>
+<div class="tournament">
+<h3>👑 ELITE PASS EVENTS</h3>
+<p>Premium community activities and featured gaming showcases.</p>
+</div>
+</section>
+
+<section class="admin-panel">
+<h2 style="text-align:center">⚙️ ADMIN CONTROL PANEL</h2>
+<p style="text-align:center">Dashboard preview with live statistics and review management layout.</p>
+</section>
+
+<div class='pro-footer'>
+<h2>ABDULLAH X UMAR</h2>
+<p>Premium Gaming Community • Free Fire Hub • 2026</p>
+</div>
+
+
+  <script>
+    // Smooth Preloader Dismiss
+    window.onload = function () {
+      const loader = document.getElementById('loader');
+      loader.style.opacity = '0';
+      setTimeout(() => { loader.style.display = 'none'; }, 500);
+    };
+
+    // Realistic Active Counter Engine (Updates exactly every 1 minute / 60000ms by +1 or -1)
+    let liveCounterValue = 1542;
+    setInterval(() => {
+      // 1 minute ke baad organic tariqay se ya 1 barhay ga ya 1 kam hoga
+      const change = Math.random() > 0.5 ? 1 : -1;
+      liveCounterValue += change;
+      
+      // Safety limit taake system minus me na jaye
+      if(liveCounterValue < 1400) liveCounterValue = 1400;
+      
+      document.getElementById('liveCounter').innerText = liveCounterValue.toLocaleString();
+    }, 60000); // 60 Seconds Configuration
+
+    // Dynamic Filter System Architecture
+    function filterServices(category) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const cards = document.querySelectorAll('#services-cards-grid .card');
+      cards.forEach(card => {
+        if(category === 'all') {
+          card.classList.remove('hidden');
+        } else if(card.getAttribute('data-category') === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Packaging Order Parameters to WhatsApp Gateway Route
+    document.getElementById('whatsapp-order-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const ownerNumber = "923218458140";
+      const name = document.getElementById('cust-name').value;
+      const service = document.getElementById('cust-service').value;
+      const notes = document.getElementById('cust-notes').value || "None";
+      
+      let currentOrders = parseInt(document.getElementById('stat-orders-count').innerText.replace(/,/g, ''));
+      document.getElementById('stat-orders-count').innerText = (currentOrders + 1).toLocaleString();
+
+      let textMessage = `*🔥 NEW STORE SERVICE ORDER REQUEST 🔥*\n\n` +
+                        `👤 *Customer Handle Name:* ${name}\n` +
+                        `💎 *Selected Asset Service:* ${service}\n` +
+                        `📝 *UID / Extra Parameters:* ${notes}\n\n` +
+                        `⚡ _System requested, please process verification!_`;
+
+      const encryptedUri = encodeURIComponent(textMessage);
+      window.open(`https://wa.me/${ownerNumber}?text=${encryptedUri}`, '_blank');
+    });
+
+    // Star Picker Functionality
+    let selectedRating = 0;
+    const starSpans = document.querySelectorAll('#star-picker span');
+    starSpans.forEach(star => {
+      star.addEventListener('click', function() {
+        selectedRating = parseInt(this.getAttribute('data-star'));
+        starSpans.forEach((s, idx) => {
+          if(idx < selectedRating) s.classList.add('active');
+          else s.classList.remove('active');
+        });
+      });
+    });
+
+    // Process and Inject Dynamic User Review entry node inside array natively
+    function submitReview() {
+      const name = document.getElementById('rev-name').value.trim() || "Anonymous Operator";
+      const text = document.getElementById('rev-text').value.trim();
+      const grid = document.getElementById('reviews-display-grid');
+
+      if(!text) { alert("Please type your feedback parameters context!"); return; }
+      if(selectedRating === 0) { alert("Please toggle rating stars first!"); return; }
+
+      let starString = "";
+      for(let i=0; i<selectedRating; i++) starString += "★";
+
+      const reviewItem = document.createElement('div');
+      reviewItem.style.background = "rgba(15,15,22,0.6)";
+      reviewItem.style.borderLeft = "4px solid #ff0055";
+      reviewItem.style.padding = "25px";
+      reviewItem.style.borderRadius = "0 16px 16px 0";
+      reviewItem.style.textAlign = "left";
+      reviewItem.style.boxShadow = "0 10px 30px rgba(0,0,0,0.3)";
+
+      reviewItem.innerHTML = `<h4 style="font-family:'Orbitron'; font-size:16px;">${name}</h4>` +
+                             `<div style="color:#ffd700;font-size:12px;margin:4px 0 10px;">${starString}</div>` +
+                             `<p style="color:#8a99ad;font-style:italic;font-size:14px;line-height:1.6;">“${text}”</p>`;
+
+      grid.prepend(reviewItem);
+
+      document.getElementById('rev-name').value = "";
+      document.getElementById('rev-text').value = "";
+      selectedRating = 0;
+      starSpans.forEach(s => s.classList.remove('active'));
+    }
+
+    // System Alert Pipeline Notification Messaging Array Data
+    const salesMockPool = [
+      "Zain from Lahore optimized custom deal parameters for CapCut Pro!",
+      "Ali from Karachi initialized verified processing of FF ID Info!",
+      "Ahmad from Faisalabad synced network layer for Free Fire Proxy!",
+      "Hamza from Multan completed hand-to-hand deal for Free Fire ID!",
+      "Kamran from Rawalpindi fetched learning assets for YT Growth Course!",
+      "Umar from Peshawar initialized custom parameters for Clone Apps!"
+    ];
+
+    function runAlertNotificationPipeline() {
+      const popup = document.getElementById('sales-popup');
+      const textNode = document.getElementById('popup-text');
+      const arbitraryEntry = salesMockPool[Math.floor(Math.random() * salesMockPool.length)];
+      
+      textNode.innerText = arbitraryEntry;
+      popup.classList.add('show');
+
+      setTimeout(() => { popup.classList.remove('show'); }, 4500);
+    }
+
+    setInterval(runAlertNotificationPipeline, 15000);
+    setTimeout(runAlertNotificationPipeline, 4500);
+  </script>
+
+<div class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+<script>
+document.documentElement.style.scrollBehavior='smooth';
+</script>
+
+<script>
+for(let i=0;i<70;i++){
+ let p=document.createElement('div');
+ p.className='particle';
+ let s=Math.random()*5+2;
+ p.style.width=s+'px';
+ p.style.height=s+'px';
+ p.style.left=Math.random()*100+'%';
+ p.style.animationDuration=(10+Math.random()*15)+'s';
+ document.getElementById('particles').appendChild(p);
+}
+setInterval(()=>{
+ ['stat1','stat2'].forEach(id=>{
+  let el=document.getElementById(id);
+  if(el){
+   let n=parseInt(el.innerText);
+   el.innerText=n+Math.floor(Math.random()*3);
+  }
+ });
+},3000);
+</script>
+
+<script>
+document.addEventListener('mousemove',e=>{
+ const c=document.getElementById('cursorGlow');
+ c.style.left=e.clientX+'px';
+ c.style.top=e.clientY+'px';
+});
+
+document.querySelectorAll('.card').forEach(card=>{
+ card.addEventListener('mousemove',e=>{
+  const r=card.getBoundingClientRect();
+  const x=e.clientX-r.left-r.width/2;
+  const y=e.clientY-r.top-r.height/2;
+  card.style.transform=`rotateY(${x/15}deg) rotateX(${-y/15}deg)`;
+ });
+ card.addEventListener('mouseleave',()=>{
+  card.style.transform='rotateY(0) rotateX(0)';
+ });
+});
+
+setInterval(()=>{
+ let a=document.getElementById('ach1');
+ let b=document.getElementById('ach2');
+ if(a) a.innerText=parseInt(a.innerText)+1;
+ if(b) b.innerText=parseInt(b.innerText)+2;
+},5000);
+</script>
+
+<script>
+setTimeout(()=>{
+let l=document.getElementById('premiumLoader');
+if(l) l.style.display='none';
+},2200);
+
+const canvas=document.getElementById('particleCanvas');
+if(canvas){
+const ctx=canvas.getContext('2d');
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+resize(); addEventListener('resize',resize);
+const p=[...Array(80)].map(()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-.5),vy:(Math.random()-.5),r:Math.random()*2+1}));
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle='#00ffcc';
+p.forEach(a=>{
+a.x+=a.vx;a.y+=a.vy;
+if(a.x<0||a.x>canvas.width)a.vx*=-1;
+if(a.y<0||a.y>canvas.height)a.vy*=-1;
+ctx.beginPath();
+ctx.arc(a.x,a.y,a.r,0,Math.PI*2);
+ctx.fill();
+});
+requestAnimationFrame(draw);
+}
+draw();
+}
+</script>
+</body>
+
+</html>
